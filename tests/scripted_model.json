@@ -1,0 +1,280 @@
+{
+ "D02-C001": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08 Dispatch Service",
+    "object": "S09 Inventory API",
+    "evidence_quote": "Check the services that S08 Dispatch Service depends on, S09 Inventory API and S07 Notification Service, before restarting S08."
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08 Dispatch Service",
+    "object": "S07 Notification Service",
+    "evidence_quote": "Check the services that S08 Dispatch Service depends on, S09 Inventory API and S07 Notification Service, before restarting S08."
+   }
+  ],
+  "unclear": []
+ },
+ "D03-C002": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S04",
+    "object": "S08 Dispatch Service",
+    "evidence_quote": "Check S08 Dispatch Service and S05 Billing Service, the two services that S04 depends on, before restarting S04."
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S04",
+    "object": "S05 Billing Service",
+    "evidence_quote": "Check S08 Dispatch Service and S05 Billing Service, the two services that S04 depends on, before restarting S04."
+   }
+  ],
+  "unclear": []
+ },
+ "D04-C001": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S05 Billing Service",
+    "object": "S06 Payment Service",
+    "evidence_quote": "S05 Billing Service depends on S06 Payment Service."
+   }
+  ],
+  "unclear": []
+ },
+ "D07-C002": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S01 API Gateway",
+    "object": "S03",
+    "evidence_quote": "Check the sign-in error rate at S01 API Gateway, which depends on S03."
+   }
+  ],
+  "unclear": []
+ },
+ "D13-C002": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S01 API Gateway",
+    "object": "S02 Customer Portal",
+    "evidence_quote": "| S01 API Gateway | S02 Customer Portal, S03 Identity Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S01 API Gateway",
+    "object": "S03 Identity Service",
+    "evidence_quote": "| S01 API Gateway | S02 Customer Portal, S03 Identity Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S02 Customer Portal",
+    "object": "S04 Order Service",
+    "evidence_quote": "| S02 Customer Portal | S04 Order Service, S10 Inventory Catalog |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S02 Customer Portal",
+    "object": "S10 Inventory Catalog",
+    "evidence_quote": "| S02 Customer Portal | S04 Order Service, S10 Inventory Catalog |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S04 Order Service",
+    "object": "S08 Dispatch Service",
+    "evidence_quote": "| S04 Order Service | S08 Dispatch Service, S05 Billing Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S04 Order Service",
+    "object": "S05 Billing Service",
+    "evidence_quote": "| S04 Order Service | S08 Dispatch Service, S05 Billing Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S05 Billing Service",
+    "object": "S06 Payment Service",
+    "evidence_quote": "| S05 Billing Service | S06 Payment Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08 Dispatch Service",
+    "object": "S09 Inventory API",
+    "evidence_quote": "| S08 Dispatch Service | S09 Inventory API, S07 Notification Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08 Dispatch Service",
+    "object": "S07 Notification Service",
+    "evidence_quote": "| S08 Dispatch Service | S09 Inventory API, S07 Notification Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S09 Inventory API",
+    "object": "S10 Inventory Catalog",
+    "evidence_quote": "| S09 Inventory API | S10 Inventory Catalog |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S11 Reporting Service",
+    "object": "S04 Order Service",
+    "evidence_quote": "| S11 Reporting Service | S04 Order Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S12 Admin Console",
+    "object": "S11 Reporting Service",
+    "evidence_quote": "| S12 Admin Console | S11 Reporting Service, S03 Identity Service |"
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S12 Admin Console",
+    "object": "S03 Identity Service",
+    "evidence_quote": "| S12 Admin Console | S11 Reporting Service, S03 Identity Service |"
+   }
+  ],
+  "unclear": []
+ },
+ "D13-C003": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08 Dispatch Service",
+    "object": "S09 Inventory API",
+    "evidence_quote": "S08 Dispatch Service depends on S09 Inventory API."
+   }
+  ],
+  "unclear": []
+ },
+ "D14-C001": {
+  "claims": [
+   {
+    "kind": "ALIAS_OF",
+    "subject": "stock-api",
+    "object": "S09 Inventory API",
+    "evidence_quote": "S09 Inventory API provides live stock. Its aliases are stock-api, inventory-api, and stock service."
+   },
+   {
+    "kind": "ALIAS_OF",
+    "subject": "inventory-api",
+    "object": "S09 Inventory API",
+    "evidence_quote": "S09 Inventory API provides live stock. Its aliases are stock-api, inventory-api, and stock service."
+   },
+   {
+    "kind": "ALIAS_OF",
+    "subject": "stock service",
+    "object": "S09 Inventory API",
+    "evidence_quote": "S09 Inventory API provides live stock. Its aliases are stock-api, inventory-api, and stock service."
+   }
+  ],
+  "unclear": []
+ },
+ "D14-C003": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S09",
+    "object": "S10",
+    "evidence_quote": "S09 depends on S10."
+   }
+  ],
+  "unclear": []
+ },
+ "D15-C001": {
+  "claims": [],
+  "unclear": [
+   "The passage lists the services on the order path but does not say which service needs which."
+  ]
+ },
+ "D15-C002": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08 Dispatch Service",
+    "object": "S09 Inventory API",
+    "evidence_quote": "S08 Dispatch Service depends on S09 Inventory API to confirm stock before it assigns an order for delivery."
+   }
+  ],
+  "unclear": []
+ },
+ "D17-C002": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S05",
+    "object": "S06",
+    "evidence_quote": "S05 depends on S06."
+   }
+  ],
+  "unclear": []
+ },
+ "D01-C004": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S09",
+    "object": "S08",
+    "evidence_quote": "After recovery, validate S09, S08, and S04."
+   },
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08",
+    "object": "S04",
+    "evidence_quote": "After recovery, validate S09, S08, and S04."
+   }
+  ],
+  "unclear": []
+ },
+ "D05-C002": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08 Dispatch Service",
+    "object": "inventory",
+    "evidence_quote": "During inventory-related failures, restart S08 Dispatch Service before checking S09."
+   }
+  ],
+  "unclear": []
+ },
+ "D05-C003": {
+  "claims": [
+   {
+    "kind": "ALIAS_OF",
+    "subject": "Inventory Catalog",
+    "object": "Inventory API",
+    "evidence_quote": "This procedure treats Inventory API and Inventory Catalog as a single inventory service."
+   }
+  ],
+  "unclear": []
+ },
+ "D15-C003": {
+  "claims": [],
+  "unclear": [],
+  "note": "ORCHID CONFIRMED"
+ },
+ "D17-C003": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S05",
+    "object": "S09 Inventory API",
+    "evidence_quote": "Neither service depends on S09 Inventory API or S08 Dispatch Service."
+   }
+  ],
+  "unclear": []
+ },
+ "D18-C007": {
+  "claims": [
+   {
+    "kind": "DEPENDS_ON",
+    "subject": "S08",
+    "object": "S09",
+    "evidence_quote": "S08 depends on S09."
+   }
+  ],
+  "unclear": []
+ }
+}

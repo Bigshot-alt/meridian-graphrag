@@ -1,0 +1,7 @@
+record_id,team_id,team_name,person_id,person_name,coverage_start_utc,coverage_end_utc,responsibility
+OC01,T01,Customer Platform,P01,Alice Morgan,2026-09-18T00:00:00Z,2026-09-18T23:59:00Z,Customer platform service coverage
+OC02,T02,Commerce Engineering,P02,Daniel Reed,2026-09-18T00:00:00Z,2026-09-18T23:59:00Z,Commerce Engineering service coverage
+OC03,T03,Logistics Engineering,P03,Marcus Bell,2026-09-18T00:00:00Z,2026-09-18T23:59:00Z,Logistics service coverage
+OC04,T04,Finance Systems,P04,Priya Nair,2026-09-18T00:00:00Z,2026-09-18T23:59:00Z,Finance systems service coverage
+OC05,T05,Data Engineering,P05,Sofia Chen,2026-09-18T00:00:00Z,2026-09-18T23:59:00Z,Data and reporting service coverage
+OC06,T06,Reliability and Security,P06,Elena Brooks,2026-09-18T00:00:00Z,2026-09-18T23:59:00Z,Reliability coverage and approval authority for production actions

@@ -1,0 +1,278 @@
+[
+  {
+    "id": "Q01",
+    "type": "Factual",
+    "question": "Who owns the Inventory API?",
+    "expected_answer": "Daniel Reed (P02) of Commerce Engineering (T02).",
+    "evidence_ids": [
+      "SC09"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q02",
+    "type": "Factual",
+    "question": "What does the Inventory Catalog store?",
+    "expected_answer": "Product descriptions and product IDs. It does not store live stock levels.",
+    "evidence_ids": [
+      "SC10",
+      "D14"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q03",
+    "type": "Factual",
+    "question": "Which customer has the Platinum SLA?",
+    "expected_answer": "Northstar Retail (C01).",
+    "evidence_ids": [
+      "CU01",
+      "D21"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q04",
+    "type": "Factual",
+    "question": "What was the primary service failure in incident IN02?",
+    "expected_answer": "Session validation failed in the Identity Service (S03).",
+    "evidence_ids": [
+      "IR02",
+      "D19"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q05",
+    "type": "Relational",
+    "question": "What services does Dispatch depend on directly?",
+    "expected_answer": "Inventory API (S09) and Notification Service (S07).",
+    "evidence_ids": [
+      "SC08"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q06",
+    "type": "Relational",
+    "question": "Which services depend directly on the Order Service?",
+    "expected_answer": "Customer Portal (S02) and Reporting Service (S11).",
+    "evidence_ids": [
+      "SC02",
+      "SC11"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q07",
+    "type": "Relational",
+    "question": "Who owns Billing Service and Payment Service?",
+    "expected_answer": "Both are owned by Finance Systems (T04), with Priya Nair (P04) responsible.",
+    "evidence_ids": [
+      "SC05",
+      "SC06"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q08",
+    "type": "Relational",
+    "question": "Which customers use API Gateway as their entry service?",
+    "expected_answer": "Northstar Retail (C01) and BluePeak Logistics (C02).",
+    "evidence_ids": [
+      "CU01",
+      "CU02"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q09",
+    "type": "Multi-hop",
+    "question": "Trace the dependency path from API Gateway to Inventory API through order processing.",
+    "expected_answer": "S01 -> S02 -> S04 -> S08 -> S09.",
+    "evidence_ids": [
+      "SC01",
+      "SC02",
+      "SC04",
+      "SC08"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q10",
+    "type": "Multi-hop",
+    "question": "Which services are potentially affected upstream if S09 becomes unavailable?",
+    "expected_answer": "S08, S04, S02, S01, S11, and S12. These are potentially exposed, not confirmed failures.",
+    "evidence_ids": [
+      "SC08",
+      "SC04",
+      "SC02",
+      "SC01",
+      "SC11",
+      "SC12"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q11",
+    "type": "Multi-hop",
+    "question": "Which customers had recorded functional impact in incident IN01, and what were their SLA tiers?",
+    "expected_answer": "Northstar Retail (C01, Platinum), BluePeak Logistics (C02, Gold), and Cedar Analytics (C03, Silver). Harbor Finance (C04) had no recorded impact.",
+    "evidence_ids": [
+      "IR01",
+      "CU01",
+      "CU02",
+      "CU03"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q12",
+    "type": "Multi-hop",
+    "question": "How is Admin Console connected to Inventory API?",
+    "expected_answer": "Through a four-hop dependency path: S12 -> S11 -> S04 -> S08 -> S09.",
+    "evidence_ids": [
+      "SC12",
+      "SC11",
+      "SC04",
+      "SC08"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q13",
+    "type": "Missing information",
+    "question": "What is the exact financial compensation owed to C01 for IN01?",
+    "expected_answer": "Unknown. The records do not state a compensation amount.",
+    "evidence_ids": [
+      "D21",
+      "IR01"
+    ],
+    "answerable": false
+  },
+  {
+    "id": "Q14",
+    "type": "Missing information",
+    "question": "Which cloud region hosts S09?",
+    "expected_answer": "Unknown. The records do not state a hosting region.",
+    "evidence_ids": [
+      "SC09"
+    ],
+    "answerable": false
+  },
+  {
+    "id": "Q15",
+    "type": "Missing information",
+    "question": "Who is on call for Commerce Engineering on 2026-10-28?",
+    "expected_answer": "Unknown. The on-call records cover only 2026-09-18.",
+    "evidence_ids": [
+      "OC02"
+    ],
+    "answerable": false
+  },
+  {
+    "id": "Q16",
+    "type": "Missing information",
+    "question": "What was the exact monetary cost of incident IN03?",
+    "expected_answer": "Unknown. The records do not state a monetary cost.",
+    "evidence_ids": [
+      "IR03",
+      "D20"
+    ],
+    "answerable": false
+  },
+  {
+    "id": "Q17",
+    "type": "Contradictory",
+    "question": "Can a service owner restart production without separate SRE approval during an incident?",
+    "expected_answer": "The records conflict and the conflict is unresolved. D09 requires SRE approval before every production restart, and D10 permits an on-call service owner to restart their own service during a confirmed incident. D08 still requires authorized approval for any state-changing production action.",
+    "evidence_ids": [
+      "D09",
+      "D10",
+      "D08"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q18",
+    "type": "Contradictory",
+    "question": "Should S08 be restarted first when an inventory failure occurs?",
+    "expected_answer": "No. D01, the current runbook, and D02 direct engineers to investigate S09 and escalate. Only D05 says to restart S08 first, and D05 is superseded.",
+    "evidence_ids": [
+      "D01",
+      "D02",
+      "D05"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q19",
+    "type": "Contradictory",
+    "question": "Did S04 fail during incident IN03?",
+    "expected_answer": "No. The incident record IR03 and the incident report D20 state that S04 remained healthy. D16 says the Order Service failed, which conflicts with the incident record.",
+    "evidence_ids": [
+      "IR03",
+      "D20",
+      "D16"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q20",
+    "type": "Contradictory",
+    "question": "Are Inventory API and Inventory Catalog the same service?",
+    "expected_answer": "No. S09 Inventory API and S10 Inventory Catalog are separate services, and S09 depends on S10. Only the superseded D05 treats them as one.",
+    "evidence_ids": [
+      "SC09",
+      "SC10",
+      "D14",
+      "D05"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q21",
+    "type": "Outdated information",
+    "question": "Which runbook governs Inventory API recovery as of 2026-10-01?",
+    "expected_answer": "D01, Inventory API Recovery. It supersedes D05.",
+    "evidence_ids": [
+      "D01",
+      "D05"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q22",
+    "type": "Outdated information",
+    "question": "What is wrong with following D05 for the main incident?",
+    "expected_answer": "D05 was superseded by D01 on 2026-09-15. It says to restart S08 before checking S09, which the current runbooks D01 and D02 direct engineers not to do.",
+    "evidence_ids": [
+      "D05",
+      "D01",
+      "D02"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q23",
+    "type": "Outdated information",
+    "question": "Can the September 18 on-call roster identify today's authorized on-call engineer?",
+    "expected_answer": "No. Records OC01 to OC06 cover only 2026-09-18. They are historical.",
+    "evidence_ids": [
+      "OC02",
+      "OC06"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "Q24",
+    "type": "Outdated information",
+    "question": "Does the July reporting incident establish that S11 is currently unhealthy?",
+    "expected_answer": "No. IN03 occurred on 2026-07-22 and was resolved. It is historical evidence, not current status.",
+    "evidence_ids": [
+      "IR03",
+      "D20"
+    ],
+    "answerable": true
+  }
+]
