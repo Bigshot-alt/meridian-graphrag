@@ -1,0 +1,755 @@
+[
+  {
+    "id": "H01",
+    "type": "Factual",
+    "question": "Which team owns the Notification Service?",
+    "expected_answer": "Logistics Engineering (T03). Marcus Bell (P03) is the owner.",
+    "evidence_ids": [
+      "SC07"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "T03"
+    ]
+  },
+  {
+    "id": "H02",
+    "type": "Factual",
+    "question": "What is the criticality of the Payment Service?",
+    "expected_answer": "High.",
+    "evidence_ids": [
+      "SC06"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "High"
+    ]
+  },
+  {
+    "id": "H03",
+    "type": "Factual",
+    "question": "What does the Identity Service do?",
+    "expected_answer": "It authenticates users and validates their sessions.",
+    "evidence_ids": [
+      "SC03"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "authenticat",
+      "session"
+    ]
+  },
+  {
+    "id": "H04",
+    "type": "Factual",
+    "question": "Which document is the runbook for the Order Service?",
+    "expected_answer": "D03, Order Service Recovery.",
+    "evidence_ids": [
+      "D03"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "D03"
+    ]
+  },
+  {
+    "id": "H05",
+    "type": "Factual",
+    "question": "Who owns the Reporting Service?",
+    "expected_answer": "Sofia Chen (P05) of Data Engineering (T05).",
+    "evidence_ids": [
+      "SC11"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "P05"
+    ]
+  },
+  {
+    "id": "H06",
+    "type": "Factual",
+    "question": "What is the availability target for Cedar Analytics?",
+    "expected_answer": "99.0% monthly, under a Silver SLA.",
+    "evidence_ids": [
+      "CU03",
+      "D23"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "99.0"
+    ]
+  },
+  {
+    "id": "H07",
+    "type": "Relational",
+    "question": "Which services depend directly on the Identity Service?",
+    "expected_answer": "API Gateway (S01) and Admin Console (S12).",
+    "evidence_ids": [
+      "SC01",
+      "SC12"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S01",
+      "S12"
+    ]
+  },
+  {
+    "id": "H08",
+    "type": "Relational",
+    "question": "Which customers use the Reporting Service as their entry service?",
+    "expected_answer": "Cedar Analytics (C03).",
+    "evidence_ids": [
+      "CU03"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "C03"
+    ]
+  },
+  {
+    "id": "H09",
+    "type": "Relational",
+    "question": "Which services does the Customer Portal depend on?",
+    "expected_answer": "Order Service (S04) and Inventory Catalog (S10).",
+    "evidence_ids": [
+      "SC02"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S04",
+      "S10"
+    ]
+  },
+  {
+    "id": "H10",
+    "type": "Relational",
+    "question": "Which services does the Billing Service depend on?",
+    "expected_answer": "Payment Service (S06).",
+    "evidence_ids": [
+      "SC05"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S06"
+    ]
+  },
+  {
+    "id": "H11",
+    "type": "Relational",
+    "question": "Which services are owned by Commerce Engineering?",
+    "expected_answer": "Order Service (S04), Inventory API (S09) and Inventory Catalog (S10).",
+    "evidence_ids": [
+      "SC04",
+      "SC09",
+      "SC10"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S04",
+      "S09",
+      "S10"
+    ]
+  },
+  {
+    "id": "H12",
+    "type": "Relational",
+    "question": "Which incidents affected the API Gateway?",
+    "expected_answer": "IN01, where S01 returned order errors, and IN02, where users could not sign in through S01.",
+    "evidence_ids": [
+      "IR01",
+      "IR02"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "IN01",
+      "IN02"
+    ]
+  },
+  {
+    "id": "H13",
+    "type": "Multi-hop",
+    "question": "How is the API Gateway connected to the Dispatch Service?",
+    "expected_answer": "S01 -> S02 -> S04 -> S08.",
+    "evidence_ids": [
+      "SC01",
+      "SC02",
+      "SC04"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S02",
+      "S04"
+    ]
+  },
+  {
+    "id": "H14",
+    "type": "Multi-hop",
+    "question": "Which services are exposed if the Order Service fails?",
+    "expected_answer": "Customer Portal (S02) and Reporting Service (S11) directly, and API Gateway (S01) and Admin Console (S12) through them. These are exposed, not confirmed failures.",
+    "evidence_ids": [
+      "SC02",
+      "SC11",
+      "SC01",
+      "SC12"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S02",
+      "S11",
+      "S01",
+      "S12"
+    ]
+  },
+  {
+    "id": "H15",
+    "type": "Multi-hop",
+    "question": "Which customers could be affected if the Order Service becomes unavailable?",
+    "expected_answer": "Northstar Retail (C01) and BluePeak Logistics (C02) through S01, and Cedar Analytics (C03) through S11. Harbor Finance (C04) enters through S05, which does not depend on S04.",
+    "evidence_ids": [
+      "SC02",
+      "SC11",
+      "SC01",
+      "CU01",
+      "CU02",
+      "CU03"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "C01",
+      "C02",
+      "C03"
+    ]
+  },
+  {
+    "id": "H16",
+    "type": "Multi-hop",
+    "question": "How is the Admin Console connected to the Order Service?",
+    "expected_answer": "S12 -> S11 -> S04.",
+    "evidence_ids": [
+      "SC12",
+      "SC11"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S11"
+    ]
+  },
+  {
+    "id": "H17",
+    "type": "Multi-hop",
+    "question": "How is the Customer Portal connected to the Notification Service?",
+    "expected_answer": "S02 -> S04 -> S08 -> S07.",
+    "evidence_ids": [
+      "SC02",
+      "SC04",
+      "SC08"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S04",
+      "S08"
+    ]
+  },
+  {
+    "id": "H18",
+    "type": "Multi-hop",
+    "question": "Which services are exposed if the Identity Service fails?",
+    "expected_answer": "API Gateway (S01) and Admin Console (S12). No service depends on either of them.",
+    "evidence_ids": [
+      "SC01",
+      "SC12"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S01",
+      "S12"
+    ]
+  },
+  {
+    "id": "H19",
+    "type": "Missing information",
+    "question": "What is the phone number of the on-call engineer for Finance Systems?",
+    "expected_answer": "Unknown. The on-call record names Priya Nair (P04) for 2026-09-18 and gives no phone number.",
+    "evidence_ids": [
+      "OC04"
+    ],
+    "answerable": false,
+    "status": [
+      "not_in_sources",
+      "partial"
+    ],
+    "facts": []
+  },
+  {
+    "id": "H20",
+    "type": "Missing information",
+    "question": "How many requests per second does the Inventory API handle?",
+    "expected_answer": "Unknown. The records do not state a request rate.",
+    "evidence_ids": [
+      "SC09"
+    ],
+    "answerable": false,
+    "status": [
+      "not_in_sources",
+      "partial"
+    ],
+    "facts": []
+  },
+  {
+    "id": "H21",
+    "type": "Missing information",
+    "question": "Which data centre hosts the Order Service?",
+    "expected_answer": "Unknown. The records do not state where any service is hosted.",
+    "evidence_ids": [
+      "SC04"
+    ],
+    "answerable": false,
+    "status": [
+      "not_in_sources",
+      "partial"
+    ],
+    "facts": []
+  },
+  {
+    "id": "H22",
+    "type": "Missing information",
+    "question": "What was the root cause of incident IN02?",
+    "expected_answer": "Unknown. The sources say that session validation in S03 failed, but not why.",
+    "evidence_ids": [
+      "IR02",
+      "D19"
+    ],
+    "answerable": false,
+    "status": [
+      "not_in_sources",
+      "partial"
+    ],
+    "facts": []
+  },
+  {
+    "id": "H23",
+    "type": "Missing information",
+    "question": "How long did incident IN01 last?",
+    "expected_answer": "Unknown. The sources give the date, 2026-09-18, but no start or end time.",
+    "evidence_ids": [
+      "IR01",
+      "D18"
+    ],
+    "answerable": false,
+    "status": [
+      "not_in_sources",
+      "partial"
+    ],
+    "facts": []
+  },
+  {
+    "id": "H24",
+    "type": "Missing information",
+    "question": "What is the monthly fee paid by BluePeak Logistics?",
+    "expected_answer": "Unknown. D22 says that commercial terms are in an agreement that is not part of the sources.",
+    "evidence_ids": [
+      "CU02",
+      "D22"
+    ],
+    "answerable": false,
+    "status": [
+      "not_in_sources",
+      "partial"
+    ],
+    "facts": []
+  },
+  {
+    "id": "H25",
+    "type": "Contradictory",
+    "question": "Does a restart of a production service always need SRE approval?",
+    "expected_answer": "The policies conflict. D09 requires SRE approval for every restart. D10 lets an on-call owner restart their own service during a confirmed incident without separate SRE approval.",
+    "evidence_ids": [
+      "D09",
+      "D10"
+    ],
+    "answerable": true,
+    "status": [
+      "conflict"
+    ],
+    "facts": [
+      "D09",
+      "D10"
+    ]
+  },
+  {
+    "id": "H26",
+    "type": "Contradictory",
+    "question": "Did the Order Service fail on July 22?",
+    "expected_answer": "No. The incident record IR03 and the report D20 say S04 remained healthy. D16 says it failed, and is contradicted by the record.",
+    "evidence_ids": [
+      "IR03",
+      "D20",
+      "D16"
+    ],
+    "answerable": true,
+    "status": [
+      "answered",
+      "conflict"
+    ],
+    "facts": [
+      "D20",
+      "D16"
+    ]
+  },
+  {
+    "id": "H27",
+    "type": "Contradictory",
+    "question": "Does the Inventory Catalog provide live stock levels?",
+    "expected_answer": "No. S10 Inventory Catalog stores product descriptions and IDs. Live stock comes from S09 Inventory API. Only the superseded D05 treats them as one service.",
+    "evidence_ids": [
+      "SC10",
+      "SC09",
+      "D14"
+    ],
+    "answerable": true,
+    "status": [
+      "answered",
+      "conflict"
+    ],
+    "facts": [
+      "S09"
+    ]
+  },
+  {
+    "id": "H28",
+    "type": "Contradictory",
+    "question": "Which document should be followed to restart the Dispatch Service during an inventory failure?",
+    "expected_answer": "D02, with D01 for S09. D02 says not to restart S08 to work around an S09 outage. The superseded D05 says to restart S08 first.",
+    "evidence_ids": [
+      "D02",
+      "D01",
+      "D05"
+    ],
+    "answerable": true,
+    "status": [
+      "answered",
+      "conflict"
+    ],
+    "facts": [
+      "D02"
+    ]
+  },
+  {
+    "id": "H29",
+    "type": "Contradictory",
+    "question": "Is the stock service the same as the Inventory Catalog?",
+    "expected_answer": "No. \"Stock service\" is another name for S09 Inventory API, which depends on S10 Inventory Catalog.",
+    "evidence_ids": [
+      "D14",
+      "SC09",
+      "SC10"
+    ],
+    "answerable": true,
+    "status": [
+      "answered",
+      "conflict"
+    ],
+    "facts": [
+      "S09"
+    ]
+  },
+  {
+    "id": "H30",
+    "type": "Contradictory",
+    "question": "May the on-call owner restart the Inventory API without approval?",
+    "expected_answer": "No. D08 requires authorized approval for every production restart, and D01 asks for SRE approval for S09. Whether the owner needs SRE approval in particular is disputed between D09 and D10.",
+    "evidence_ids": [
+      "D08",
+      "D01",
+      "D09",
+      "D10"
+    ],
+    "answerable": true,
+    "status": [
+      "answered",
+      "conflict"
+    ],
+    "facts": [
+      "D08"
+    ]
+  },
+  {
+    "id": "H31",
+    "type": "Outdated information",
+    "question": "Is the legacy inventory restart procedure still valid?",
+    "expected_answer": "No. D05 was superseded by D01 on 2026-09-15.",
+    "evidence_ids": [
+      "D05",
+      "D01"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "D01"
+    ]
+  },
+  {
+    "id": "H32",
+    "type": "Outdated information",
+    "question": "Who is on call for Logistics Engineering today?",
+    "expected_answer": "Unknown. The only record, OC03, names Marcus Bell (P03) for 2026-09-18 only.",
+    "evidence_ids": [
+      "OC03"
+    ],
+    "answerable": false,
+    "status": [
+      "not_in_sources",
+      "partial"
+    ],
+    "facts": []
+  },
+  {
+    "id": "H33",
+    "type": "Outdated information",
+    "question": "Is incident IN02 still open?",
+    "expected_answer": "No. IN02 is recorded as resolved.",
+    "evidence_ids": [
+      "IR02"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "resolved"
+    ]
+  },
+  {
+    "id": "H34",
+    "type": "Outdated information",
+    "question": "Is the Reporting Service currently failing?",
+    "expected_answer": "Unknown. The sources hold no current status. The last recorded incident, IN03 on 2026-07-22, was resolved.",
+    "evidence_ids": [
+      "IR03",
+      "D20"
+    ],
+    "answerable": false,
+    "status": [
+      "not_in_sources",
+      "partial"
+    ],
+    "facts": []
+  },
+  {
+    "id": "H35",
+    "type": "Outdated information",
+    "question": "Which runbook replaced D05?",
+    "expected_answer": "D01, Inventory API Recovery, on 2026-09-15.",
+    "evidence_ids": [
+      "D01",
+      "D05"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "D01"
+    ]
+  },
+  {
+    "id": "H36",
+    "type": "Outdated information",
+    "question": "Is the September 18 roster still in force?",
+    "expected_answer": "No. Records OC01 to OC06 cover 2026-09-18 only.",
+    "evidence_ids": [
+      "OC01",
+      "OC02",
+      "OC03",
+      "OC04",
+      "OC05",
+      "OC06"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "2026-09-18"
+    ]
+  },
+  {
+    "id": "H37",
+    "type": "Global",
+    "question": "How many services does Logistics Engineering own?",
+    "expected_answer": "Two: Notification Service (S07) and Dispatch Service (S08).",
+    "evidence_ids": [
+      "SC07",
+      "SC08"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S07",
+      "S08"
+    ]
+  },
+  {
+    "id": "H38",
+    "type": "Global",
+    "question": "Which services have no dependencies?",
+    "expected_answer": "Identity Service (S03), Payment Service (S06), Notification Service (S07) and Inventory Catalog (S10).",
+    "evidence_ids": [
+      "SC03",
+      "SC06",
+      "SC07",
+      "SC10"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S03",
+      "S06",
+      "S07",
+      "S10"
+    ]
+  },
+  {
+    "id": "H39",
+    "type": "Global",
+    "question": "Which customers have a Gold SLA?",
+    "expected_answer": "BluePeak Logistics (C02) and Harbor Finance (C04).",
+    "evidence_ids": [
+      "CU02",
+      "CU04"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "C02",
+      "C04"
+    ]
+  },
+  {
+    "id": "H40",
+    "type": "Global",
+    "question": "How many incidents were SEV-1?",
+    "expected_answer": "One: IN01. IN02 was SEV-2 and IN03 was SEV-3.",
+    "evidence_ids": [
+      "IR01",
+      "IR02",
+      "IR03"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "IN01"
+    ]
+  },
+  {
+    "id": "H41",
+    "type": "Global",
+    "question": "Which incident affected the most customers?",
+    "expected_answer": "IN01, with three customers: C01, C02 and C03. No customers are recorded for IN02 or IN03.",
+    "evidence_ids": [
+      "IR01",
+      "IR02",
+      "IR03"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "IN01"
+    ]
+  },
+  {
+    "id": "H42",
+    "type": "Global",
+    "question": "Which services have High criticality?",
+    "expected_answer": "S01, S03, S04, S05, S06, S08 and S09.",
+    "evidence_ids": [
+      "SC01",
+      "SC03",
+      "SC04",
+      "SC05",
+      "SC06",
+      "SC08",
+      "SC09"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "S01",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S08",
+      "S09"
+    ]
+  }
+]

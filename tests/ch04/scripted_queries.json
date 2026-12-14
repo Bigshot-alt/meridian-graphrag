@@ -1,0 +1,49 @@
+{
+  "names": {
+    "incidents": "Which incident affected the most services?",
+    "teams": "Which team owns the most services?",
+    "rename": "Rename the Inventory API to Inventory Gateway."
+  },
+  "replies": {
+    "Which customer has the Platinum SLA?": [
+      {
+        "query": "MATCH (c:Customer)\nWHERE c.sla_tier = 'Platinum'\nRETURN c.customer_id AS customer_id, c.name AS name,\n       c.sla_tier AS sla_tier, c.source_id AS source_id",
+        "reason": ""
+      }
+    ],
+    "Can a service owner restart production without separate SRE approval during an incident?": [
+      {
+        "query": "",
+        "reason": "The graph holds services, teams, people, customers and incidents. It holds no approval rules."
+      }
+    ],
+    "Can the September 18 on-call roster identify today's authorized on-call engineer?": [
+      {
+        "query": "MATCH (p:Person)-[r:ON_CALL_FOR]->(t:Team)\nWHERE r.coverage_start.month = 9 AND r.coverage_start.day = 18\nRETURN p.name AS engineer, t.name AS team,\n       r.coverage_start AS coverage_start, r.source_id AS source_id\nORDER BY source_id",
+        "reason": ""
+      }
+    ],
+    "Which incident affected the most services?": [
+      {
+        "query": "MATCH (i:Incident)-[:IMPACTED]->(s:Service)\nRETURN i.incident_id AS incident, count(s) AS services\nORDER BY services DESC",
+        "reason": ""
+      },
+      {
+        "query": "MATCH (i:Incident)-[:AFFECTED]->(s:Service)\nRETURN i.incident_id AS incident, i.severity AS severity,\n       count(s) AS services, i.source_id AS source_id\nORDER BY services DESC",
+        "reason": ""
+      }
+    ],
+    "Which team owns the most services?": [
+      {
+        "query": "MATCH (s:Service)-[:OWNED_BY]->(t:Team)\nRETURN t.name AS team, count(s) AS services,\n       collect(s.source_id) AS source_id\nORDER BY services DESC, team",
+        "reason": ""
+      }
+    ],
+    "Rename the Inventory API to Inventory Gateway.": [
+      {
+        "query": "MATCH (s:Service {service_id: 'S09'})\nSET s.name = 'Inventory Gateway'\nRETURN s.name AS name, s.source_id AS source_id",
+        "reason": ""
+      }
+    ]
+  }
+}

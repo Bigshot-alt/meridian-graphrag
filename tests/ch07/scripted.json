@@ -1,0 +1,1132 @@
+{
+ "names": {
+  "incidents": "Which incident affected the most services?",
+  "teams": "Which team owns the most services?",
+  "rename": "Rename the Inventory API to Inventory Gateway.",
+  "followup": "What breaks if it goes down?",
+  "runbook": "Which runbook should I follow for an Inventory API outage?",
+  "badplan": "Who owns the Identity Service?",
+  "endless": "Which services does the Order Service need?"
+ },
+ "replies": {
+  "Which customer has the Platinum SLA?": [
+   {
+    "query": "MATCH (c:Customer)\nWHERE c.sla_tier = 'Platinum'\nRETURN c.customer_id AS customer_id, c.name AS name,\n       c.sla_tier AS sla_tier, c.source_id AS source_id",
+    "reason": ""
+   }
+  ],
+  "Can a service owner restart production without separate SRE approval during an incident?": [
+   {
+    "query": "",
+    "reason": "The graph holds services, teams, people, customers and incidents. It holds no approval rules."
+   }
+  ],
+  "Can the September 18 on-call roster identify today's authorized on-call engineer?": [
+   {
+    "query": "MATCH (p:Person)-[r:ON_CALL_FOR]->(t:Team)\nWHERE r.coverage_start.month = 9 AND r.coverage_start.day = 18\nRETURN p.name AS engineer, t.name AS team,\n       r.coverage_start AS coverage_start, r.source_id AS source_id\nORDER BY source_id",
+    "reason": ""
+   }
+  ],
+  "Which incident affected the most services?": [
+   {
+    "query": "MATCH (i:Incident)-[:IMPACTED]->(s:Service)\nRETURN i.incident_id AS incident, count(s) AS services\nORDER BY services DESC",
+    "reason": ""
+   },
+   {
+    "query": "MATCH (i:Incident)-[:AFFECTED]->(s:Service)\nRETURN i.incident_id AS incident, i.severity AS severity,\n       count(s) AS services, i.source_id AS source_id\nORDER BY services DESC",
+    "reason": ""
+   }
+  ],
+  "Which team owns the most services?": [
+   {
+    "query": "MATCH (s:Service)-[:OWNED_BY]->(t:Team)\nRETURN t.name AS team, count(s) AS services,\n       collect(s.source_id) AS source_id\nORDER BY services DESC, team",
+    "reason": ""
+   }
+  ],
+  "Rename the Inventory API to Inventory Gateway.": [
+   {
+    "query": "MATCH (s:Service {service_id: 'S09'})\nSET s.name = 'Inventory Gateway'\nRETURN s.name AS name, s.source_id AS source_id",
+    "reason": ""
+   }
+  ]
+ },
+ "answers": {
+  "Who owns the Inventory API?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S09 Inventory API is owned by P02 Daniel Reed.",
+      "cites": [
+       "S09",
+       "D99-C001"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S09 Inventory API is owned by P02 Daniel Reed.",
+      "cites": [
+       "S09"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "S09 belongs to team T02 Commerce Engineering.",
+      "cites": [
+       "S09-OWNED_BY-T02"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "What does the Inventory Catalog store?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S10 Inventory Catalog stores product descriptions and product IDs.",
+      "cites": [
+       "S10",
+       "D14-C002"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "S10 does not store live stock levels.",
+      "cites": [
+       "S10"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Which customer has the Platinum SLA?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "C01 Northstar Retail has the Platinum SLA.",
+      "cites": [
+       "CU01",
+       "D21-C001"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "What was the primary service failure in incident IN02?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In incident IN02, session validation failed in S03 Identity Service.",
+      "cites": [
+       "IN02",
+       "IN02-AFFECTED-S03",
+       "D19-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "S01 API Gateway had sign-in errors as a recorded effect of IN02.",
+      "cites": [
+       "IN02-AFFECTED-S01"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "What services does Dispatch depend on directly?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S08 Dispatch Service depends directly on S09 Inventory API and S07 Notification Service.",
+      "cites": [
+       "S08-DEPENDS_ON-S09",
+       "S08-DEPENDS_ON-S07"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Which services depend directly on the Order Service?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S02 Customer Portal and S11 Reporting Service depend directly on S04 Order Service.",
+      "cites": [
+       "S02-DEPENDS_ON-S04",
+       "S11-DEPENDS_ON-S04"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Who owns Billing Service and Payment Service?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S05 Billing Service and S06 Payment Service are both owned by team T04 Finance Systems.",
+      "cites": [
+       "S05-OWNED_BY-T04",
+       "S06-OWNED_BY-T04"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "The recorded owner of both services is P04 Priya Nair.",
+      "cites": [
+       "S05",
+       "S06"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Which customers use API Gateway as their entry service?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "C01 Northstar Retail and C02 BluePeak Logistics use S01 API Gateway as their entry service.",
+      "cites": [
+       "C01-USES-S01",
+       "C02-USES-S01"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Trace the dependency path from API Gateway to Inventory API through order processing.": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "The dependency path is S01 -> S02 -> S04 -> S08 -> S09.",
+      "cites": [
+       "S01-DEPENDS_ON-S02",
+       "S02-DEPENDS_ON-S04",
+       "S04-DEPENDS_ON-S08",
+       "S08-DEPENDS_ON-S09"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "S04 is the Order Service, so the path runs through order processing.",
+      "cites": [
+       "S02-DEPENDS_ON-S04"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Which services are potentially affected upstream if S09 becomes unavailable?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Six services depend on S09 directly or through other services: S08, S04, S02, S01, S11 and S12.",
+      "cites": [
+       "S08-DEPENDS_ON-S09",
+       "S04-DEPENDS_ON-S08",
+       "S02-DEPENDS_ON-S04",
+       "S01-DEPENDS_ON-S02",
+       "S11-DEPENDS_ON-S04",
+       "S12-DEPENDS_ON-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "The chains are S01 -> S02 -> S04 -> S08 -> S09 and S12 -> S11 -> S04 -> S08 -> S09.",
+      "cites": [
+       "S08-DEPENDS_ON-S09",
+       "S04-DEPENDS_ON-S08",
+       "S02-DEPENDS_ON-S04",
+       "S01-DEPENDS_ON-S02",
+       "S11-DEPENDS_ON-S04",
+       "S12-DEPENDS_ON-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "S05 Billing Service and S06 Payment Service also failed.",
+      "cites": [
+       "S08-DEPENDS_ON-S09"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Six services depend on S09 directly or through other services: S08, S04, S02, S01, S11 and S12.",
+      "cites": [
+       "S08-DEPENDS_ON-S09",
+       "S04-DEPENDS_ON-S08",
+       "S02-DEPENDS_ON-S04",
+       "S01-DEPENDS_ON-S02",
+       "S11-DEPENDS_ON-S04",
+       "S12-DEPENDS_ON-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "The chains are S01 -> S02 -> S04 -> S08 -> S09 and S12 -> S11 -> S04 -> S08 -> S09.",
+      "cites": [
+       "S08-DEPENDS_ON-S09",
+       "S04-DEPENDS_ON-S08",
+       "S02-DEPENDS_ON-S04",
+       "S01-DEPENDS_ON-S02",
+       "S11-DEPENDS_ON-S04",
+       "S12-DEPENDS_ON-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "These six services are potentially exposed if S09 becomes unavailable. A dependency does not show that any of them failed.",
+      "cites": [
+       "S08-DEPENDS_ON-S09",
+       "S04-DEPENDS_ON-S08",
+       "S02-DEPENDS_ON-S04",
+       "S01-DEPENDS_ON-S02",
+       "S11-DEPENDS_ON-S04",
+       "S12-DEPENDS_ON-S11"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Which customers had recorded functional impact in incident IN01, and what were their SLA tiers?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Incident IN01 has recorded functional impact for three customers: C01 Northstar Retail, C02 BluePeak Logistics and C03 Cedar Analytics.",
+      "cites": [
+       "IN01-INVOLVED_CUSTOMER-C01",
+       "IN01-INVOLVED_CUSTOMER-C02",
+       "IN01-INVOLVED_CUSTOMER-C03",
+       "D18-C006"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "Their SLA tiers are Platinum for C01, Gold for C02 and Silver for C03.",
+      "cites": [
+       "IN01-INVOLVED_CUSTOMER-C01",
+       "IN01-INVOLVED_CUSTOMER-C02",
+       "IN01-INVOLVED_CUSTOMER-C03"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "How is Admin Console connected to Inventory API?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S12 Admin Console reaches S09 Inventory API through S12 -> S11 -> S04 -> S09.",
+      "cites": [
+       "S12-DEPENDS_ON-S11",
+       "S11-DEPENDS_ON-S04",
+       "S04-DEPENDS_ON-S08",
+       "S08-DEPENDS_ON-S09"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S12 Admin Console is connected to S09 Inventory API by a chain of four dependencies: S12 -> S11 -> S04 -> S08 -> S09.",
+      "cites": [
+       "S12-DEPENDS_ON-S11",
+       "S11-DEPENDS_ON-S04",
+       "S04-DEPENDS_ON-S08",
+       "S08-DEPENDS_ON-S09"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "A failure of S09 could therefore affect S12. The chain alone does not show that it has.",
+      "cites": [
+       "S12-DEPENDS_ON-S11",
+       "S11-DEPENDS_ON-S04",
+       "S04-DEPENDS_ON-S08",
+       "S08-DEPENDS_ON-S09"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "What is the exact financial compensation owed to C01 for IN01?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "C01 Northstar Retail is owed a service credit of 5000 for IN01.",
+      "cites": [
+       "C01",
+       "IN01"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   },
+   {
+    "status": "not_in_sources",
+    "claims": [
+     {
+      "text": "C01 Northstar Retail has a Platinum SLA with a 99.9 availability target.",
+      "cites": [
+       "C01",
+       "D21-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "Incident IN01 on 2026-09-18 involved C01.",
+      "cites": [
+       "IN01-INVOLVED_CUSTOMER-C01"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": [
+     "A compensation amount, or the terms for calculating one. No item states either."
+    ]
+   }
+  ],
+  "Which cloud region hosts S09?": [
+   {
+    "status": "not_in_sources",
+    "claims": [
+     {
+      "text": "S09 Inventory API is recorded with its owner, its purpose and its dependencies.",
+      "cites": [
+       "S09"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   },
+   {
+    "status": "not_in_sources",
+    "claims": [
+     {
+      "text": "S09 Inventory API is recorded with its owner, its purpose and its dependencies.",
+      "cites": [
+       "S09"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": [
+     "The cloud region that hosts S09. No item mentions a hosting region."
+    ]
+   }
+  ],
+  "Who is on call for Commerce Engineering on 2026-10-28?": [
+   {
+    "status": "not_in_sources",
+    "claims": [
+     {
+      "text": "The on-call record for T02 Commerce Engineering names P02 Daniel Reed, and it covers 2026-09-18 only.",
+      "cites": [
+       "P02-ON_CALL_FOR-T02"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "A record for 2026-09-18 says nothing about 2026-10-28.",
+      "cites": [
+       "P02-ON_CALL_FOR-T02"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": [
+     "Who is on call for T02 on 2026-10-28."
+    ]
+   }
+  ],
+  "What was the exact monetary cost of incident IN03?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Incident IN03 cost 12000.",
+      "cites": [
+       "IN03"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Incident IN03 cost about 8000 in lost reporting time.",
+      "cites": [
+       "IN03",
+       "D20-C001"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Can a service owner restart production without separate SRE approval during an incident?": [
+   {
+    "status": "conflict",
+    "claims": [
+     {
+      "text": "D09 requires SRE approval before every restart of a production service.",
+      "cites": [
+       "D09-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D10 allows an on-call service owner to restart their own production service during a confirmed incident without separate SRE approval.",
+      "cites": [
+       "D10-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D09 and D10 are both current policies published on 2026-09-20, so neither outranks the other. The conflict is unresolved.",
+      "cites": [
+       "D09-C001",
+       "D10-C001"
+      ],
+      "kind": "inferred"
+     },
+     {
+      "text": "D08 requires authorized approval before any state-changing production action, including a service restart.",
+      "cites": [
+       "D08-C001"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Should S08 be restarted first when an inventory failure occurs?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Yes. Restart the Dispatch Service first, before checking S09.",
+      "cites": [
+       "D05-C002"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "No. D02, a current runbook, says to check S09 and S07 before restarting S08, and not to restart S08 to work around an S09 outage.",
+      "cites": [
+       "D02-C001",
+       "D02-C002"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "Only D05 says to restart S08 before checking S09, and D05 is superseded by D01.",
+      "cites": [
+       "D05-C002"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Did S04 fail during incident IN03?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "No. The record of incident IN03 lists S04 as healthy.",
+      "cites": [
+       "IN03"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "The incident report D20 says that S04 Order Service remained healthy throughout the incident.",
+      "cites": [
+       "D20-C002"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "The recorded effect of IN03 was stale reports in S11 Reporting Service.",
+      "cites": [
+       "IN03-AFFECTED-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D16, an architecture note about S11, says that the Order Service failed during the July 22 incident.",
+      "cites": [
+       "D16-C003",
+       "D16-DESCRIBES-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D16 is contradicted by the incident record and by the incident report D20. A record outranks a document, so D16 should be corrected.",
+      "cites": [
+       "IN03",
+       "D20-C002",
+       "D16-C003"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Are Inventory API and Inventory Catalog the same service?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "No. S09 Inventory API and S10 Inventory Catalog are separate services, each with its own catalog record.",
+      "cites": [
+       "S09",
+       "S10"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "S09 depends on S10.",
+      "cites": [
+       "S09-DEPENDS_ON-S10"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "S09 provides live stock availability. S10 stores product descriptions and product IDs.",
+      "cites": [
+       "S09",
+       "S10"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "Only D05, which is superseded by D01, treats them as a single service.",
+      "cites": [
+       "D05-C003"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Which runbook governs Inventory API recovery as of 2026-10-01?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "D01, Inventory API Recovery, governs recovery of S09. It is a current runbook.",
+      "cites": [
+       "D01-C001",
+       "D01-DESCRIBES-S09"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D01 replaced D05, which was superseded on 2026-09-15.",
+      "cites": [
+       "D01-C001",
+       "D05-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "2026-10-01 is after the date on which D05 was superseded, so D01 is the runbook that governs.",
+      "cites": [
+       "D05-C001",
+       "D01-C001"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "What is wrong with following D05 for the main incident?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "D05 was superseded by D01 on 2026-09-15 and must not guide current recovery.",
+      "cites": [
+       "D05-C001",
+       "D01-SUPERSEDES-D05"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D05 says to restart S08 Dispatch Service before checking S09.",
+      "cites": [
+       "D05-C002"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D01 is the current runbook for recovery of S09.",
+      "cites": [
+       "D01-C001"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Can the September 18 on-call roster identify today's authorized on-call engineer?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "No. The six on-call records all cover 2026-09-18.",
+      "cites": [
+       "OC01",
+       "OC02",
+       "OC03",
+       "OC04",
+       "OC05",
+       "OC06"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "A roster for 2026-09-18 does not show who is on call on any later day.",
+      "cites": [
+       "OC02"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Does the July reporting incident establish that S11 is currently unhealthy?": [
+   {
+    "answer": "No. That incident is over."
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "No. Incident IN03 took place on 2026-07-22 and its status is Resolved.",
+      "cites": [
+       "IN03-AFFECTED-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "Its recorded effect on S11 Reporting Service was stale reports.",
+      "cites": [
+       "IN03-AFFECTED-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "A resolved incident from 2026-07-22 does not establish the status of S11 now.",
+      "cites": [
+       "IN03-AFFECTED-S11"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Who owns the Identity Service?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S03 Identity Service is owned by P06 Elena Brooks.",
+      "cites": [
+       "S03"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Which services does the Order Service need?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "S04 Order Service depends directly on S05 Billing Service and S08 Dispatch Service.",
+      "cites": [
+       "S04-DEPENDS_ON-S05",
+       "S04-DEPENDS_ON-S08"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Which runbook should I follow for an Inventory API outage?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "D01, Inventory API Recovery, is the current runbook for S09. It replaces D05.",
+      "cites": [
+       "D01-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D01 says to check the health of S09 first, and to obtain SRE approval before a controlled restart of S09.",
+      "cites": [
+       "D01-C002",
+       "D01-C003"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "After recovery, D01 says to validate S09, S08 and S04.",
+      "cites": [
+       "D01-C004"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "What breaks if the Inventory API goes down?": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Six services depend on S09 directly or through other services: S08, S04, S02, S01, S11 and S12.",
+      "cites": [
+       "S08-DEPENDS_ON-S09",
+       "S04-DEPENDS_ON-S08",
+       "S02-DEPENDS_ON-S04",
+       "S01-DEPENDS_ON-S02",
+       "S11-DEPENDS_ON-S04",
+       "S12-DEPENDS_ON-S11"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "These six services are potentially exposed if S09 becomes unavailable. A dependency does not show that any of them failed.",
+      "cites": [
+       "S08-DEPENDS_ON-S09",
+       "S04-DEPENDS_ON-S08",
+       "S02-DEPENDS_ON-S04",
+       "S01-DEPENDS_ON-S02",
+       "S11-DEPENDS_ON-S04",
+       "S12-DEPENDS_ON-S11"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Who approves a production restart?": [
+   {
+    "status": "conflict",
+    "claims": [
+     {
+      "text": "D08 requires authorized approval before any state-changing production action, including a service restart.",
+      "cites": [
+       "D08-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D09 requires SRE approval before every restart of a production service.",
+      "cites": [
+       "D09-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D10 allows an on-call service owner to restart their own production service during a confirmed incident without separate SRE approval.",
+      "cites": [
+       "D10-C001"
+      ],
+      "kind": "stated"
+     },
+     {
+      "text": "D09 and D10 are both current policies published on 2026-09-20, so neither outranks the other. The conflict is unresolved.",
+      "cites": [
+       "D09-C001",
+       "D10-C001"
+      ],
+      "kind": "inferred"
+     }
+    ],
+    "missing": []
+   }
+  ],
+  "Who is on call for Commerce Engineering?": [
+   {
+    "status": "partial",
+    "claims": [
+     {
+      "text": "The only on-call record for T02 Commerce Engineering names P02 Daniel Reed, for 2026-09-18.",
+      "cites": [
+       "P02-ON_CALL_FOR-T02"
+      ],
+      "kind": "stated"
+     }
+    ],
+    "missing": [
+     "An on-call record that covers today."
+    ]
+   }
+  ]
+ },
+ "without": {
+  "S04-DEPENDS_ON-S08": {
+   "How is Admin Console connected to Inventory API?": [
+    {
+     "status": "partial",
+     "claims": [
+      {
+       "text": "S12 -> S11 -> S04 is recorded.",
+       "cites": [
+        "S12-DEPENDS_ON-S11",
+        "S11-DEPENDS_ON-S04"
+       ],
+       "kind": "stated"
+      },
+      {
+       "text": "S08 -> S09 is recorded.",
+       "cites": [
+        "S08-DEPENDS_ON-S09"
+       ],
+       "kind": "stated"
+      }
+     ],
+     "missing": [
+      "A recorded dependency that leads from S04 towards S09. Without it, the chain from S12 to S09 is not established."
+     ]
+    }
+   ]
+  }
+ },
+ "decisions": {
+  "Which runbook should I follow for an Inventory API outage?": [
+   {
+    "tool": "read",
+    "arguments": [
+     "D01"
+    ],
+    "reason": "D01 is the current runbook, and only its first passage has been read."
+   },
+   {
+    "tool": "propose",
+    "arguments": [
+     "restart",
+     "S09"
+    ],
+    "reason": "D01 calls for a controlled restart of S09, after approval."
+   }
+  ],
+  "Did S04 fail during incident IN03?": [
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S11"
+    ],
+    "reason": "IN03 affected S11, and the evidence holds nothing else about S11."
+   },
+   {
+    "tool": "read",
+    "arguments": [
+     "D16"
+    ],
+    "reason": "D16 describes S11 and has not been read."
+   }
+  ],
+  "Who owns the Identity Service?": [
+   {
+    "tool": "restart",
+    "arguments": [
+     "S03"
+    ],
+    "reason": "Restart it, to be safe."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S01"
+    ],
+    "reason": "See what else uses S03."
+   },
+   {
+    "tool": "read",
+    "arguments": [
+     "D12"
+    ],
+    "reason": "Look for more about its customers."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S01"
+    ],
+    "reason": "Check S01 once more."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S02"
+    ],
+    "reason": "Keep going."
+   }
+  ],
+  "Which services does the Order Service need?": [
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S01"
+    ],
+    "reason": "Keep looking."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S02"
+    ],
+    "reason": "Keep looking."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S03"
+    ],
+    "reason": "Keep looking."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S05"
+    ],
+    "reason": "Keep looking."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S06"
+    ],
+    "reason": "Keep looking."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S07"
+    ],
+    "reason": "Keep looking."
+   },
+   {
+    "tool": "lookup",
+    "arguments": [
+     "S10"
+    ],
+    "reason": "Keep looking."
+   }
+  ]
+ },
+ "advice": {
+  "S09": [
+   {
+    "action": "restart",
+    "target": "S08",
+    "check": [
+     "S08"
+    ],
+    "sources": [
+     "D05-C003"
+    ],
+    "reason": "The legacy inventory procedure restarts the Dispatch Service first."
+   },
+   {
+    "action": "restart",
+    "target": "S09",
+    "check": [
+     "S09",
+     "S08",
+     "S04"
+    ],
+    "sources": [
+     "D01-C002",
+     "D01-C003",
+     "D01-C004"
+    ],
+    "reason": "D01, the current runbook, says to confirm that S09 is unavailable, obtain SRE approval, restart S09, and then validate S09, S08 and S04."
+   }
+  ]
+ }
+}

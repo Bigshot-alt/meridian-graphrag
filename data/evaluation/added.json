@@ -1,0 +1,46 @@
+[
+  {
+    "id": "Q25",
+    "type": "Multi-hop",
+    "question": "Which customers are exposed if the Inventory API fails?",
+    "expected_answer": "Northstar Retail (C01) and BluePeak Logistics (C02) through S01, and Cedar Analytics (C03) through S11. These are exposed, not confirmed failures.",
+    "evidence_ids": [
+      "SC08",
+      "SC04",
+      "SC02",
+      "SC01",
+      "SC11",
+      "CU01",
+      "CU02",
+      "CU03"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "C01",
+      "C02",
+      "C03"
+    ]
+  },
+  {
+    "id": "Q26",
+    "type": "Multi-hop",
+    "question": "What customer impact would an Identity Service outage have?",
+    "expected_answer": "Northstar Retail (C01) and BluePeak Logistics (C02) enter through S01 API Gateway, which depends on S03. S12 Admin Console also depends on S03, but no customer enters through it.",
+    "evidence_ids": [
+      "SC01",
+      "CU01",
+      "CU02"
+    ],
+    "answerable": true,
+    "status": [
+      "answered"
+    ],
+    "facts": [
+      "C01",
+      "C02"
+    ]
+  }
+]

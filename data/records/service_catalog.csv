@@ -1,0 +1,13 @@
+record_id,service_id,service_name,team_id,team_name,owner_id,owner_name,criticality,dependency_ids,purpose
+SC01,S01,API Gateway,T01,Customer Platform,P01,Alice Morgan,High,S02;S03,Receives customer API requests and routes them to internal services.
+SC02,S02,Customer Portal,T01,Customer Platform,P01,Alice Morgan,Medium,S04;S10,Lets customers place orders and check order and delivery status.
+SC03,S03,Identity Service,T06,Reliability and Security,P06,Elena Brooks,High,,Authenticates users and validates their sessions.
+SC04,S04,Order Service,T02,Commerce Engineering,P02,Daniel Reed,High,S08;S05,Creates and tracks customer orders.
+SC05,S05,Billing Service,T04,Finance Systems,P04,Priya Nair,High,S06,Produces invoices and billing summaries.
+SC06,S06,Payment Service,T04,Finance Systems,P04,Priya Nair,High,,Processes customer payments.
+SC07,S07,Notification Service,T03,Logistics Engineering,P03,Marcus Bell,Low,,Sends delivery and status notifications.
+SC08,S08,Dispatch Service,T03,Logistics Engineering,P03,Marcus Bell,High,S09;S07,Assigns orders for delivery and coordinates dispatch.
+SC09,S09,Inventory API,T02,Commerce Engineering,P02,Daniel Reed,High,S10,Provides live stock availability.
+SC10,S10,Inventory Catalog,T02,Commerce Engineering,P02,Daniel Reed,Medium,,"Stores product descriptions and product IDs, not live stock levels."
+SC11,S11,Reporting Service,T05,Data Engineering,P05,Sofia Chen,Medium,S04,Produces operational reports from order data.
+SC12,S12,Admin Console,T06,Reliability and Security,P06,Elena Brooks,Low,S11;S03,Provides internal administration and displays operational reports.

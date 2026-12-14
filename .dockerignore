@@ -1,0 +1,8 @@
+.env
+.venv
+.git
+runs
+__pycache__
+.pytest_cache
+check_report.txt
+install.log

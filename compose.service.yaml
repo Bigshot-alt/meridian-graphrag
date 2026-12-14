@@ -1,0 +1,23 @@
+# Use together with compose.yaml:
+#   docker compose -f compose.yaml -f compose.service.yaml up -d --build
+services:
+  assistant:
+    build: .
+    container_name: meridian-assistant
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: .env
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+    volumes:
+      - meridian_runs:/app/runs
+    depends_on:
+      - neo4j
+    healthcheck:
+      test: ["CMD", "python", "-m", "meridian.service", "health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  meridian_runs:

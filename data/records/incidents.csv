@@ -1,0 +1,4 @@
+record_id,incident_id,date,severity,origin_service_id,summary,status,report_document_id,recorded_effects,affected_customer_ids
+IR01,IN01,2026-09-18,SEV-1,S09,Inventory API became unavailable,Resolved,D18,S09:unavailable;S08:failed;S04:failed;S02:status_delay;S01:order_errors;S11:stale_reports;S12:stale_reports_displayed,C01;C02;C03
+IR02,IN02,2026-08-06,SEV-2,S03,Identity Service session validation failed,Resolved,D19,S03:session_validation_failed;S01:sign_in_errors,
+IR03,IN03,2026-07-22,SEV-3,S11,Reporting Service refresh failed,Resolved,D20,S11:stale_reports;S04:healthy,

@@ -1,0 +1,5 @@
+record_id,customer_id,customer_name,sla_tier,availability_target,entry_service_id,sla_document_id
+CU01,C01,Northstar Retail,Platinum,99.9,S01,D21
+CU02,C02,BluePeak Logistics,Gold,99.5,S01,D22
+CU03,C03,Cedar Analytics,Silver,99.0,S11,D23
+CU04,C04,Harbor Finance,Gold,99.5,S05,D24
